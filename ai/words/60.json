@@ -2,7 +2,7 @@
   "word": "一直",
   "hours": [0.5, 1.0, 3.0, 12.0, 24.0, 72.0, 168.0, 336.0, 720.0],
   "unit": "ppm",
-  "note": "Astra 发消息。Qwen 根据已发生的历史预测消息开头的首个词元。J 开头的层是估算值，final 是最终概率。不能据此推断主观感受。",
+  "note": "Astra 发消息。Qwen 根据已发生的历史预测消息开头的首个词元。J 开头的层是估算值，final 是最终概率。",
   "catalog": "https://mulan2022.github.io/ai-waiting-atlas/ai/catalog.json",
   "curves": {
     "W1PD": {

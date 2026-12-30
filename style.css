@@ -216,3 +216,7 @@ mark{background:#ffe5a3;color:#382d17;border-radius:4px;padding:1px 3px}
 .findings,.examples>div{padding:15px}
 #readingExample{font-size:15px}
 }
+
+.origin{margin:1.3em 0;padding:1em 1.3em;background:#f4f2fa;border-left:3px solid #72679f;line-height:1.8}
+.intro h1{font-size:clamp(30px,3.8vw,44px)}
+@media(max-width:680px){.intro h1{font-size:clamp(21px,6.6vw,38px)}}

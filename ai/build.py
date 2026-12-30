@@ -11,9 +11,7 @@ URL = BASE + 'ai/'
 RAW = 'https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/'
 D = json.loads((A.parent/'data.js').read_text(encoding='utf8').split(' = ',1)[1].strip()[:-1])
 STUDY = (A/'study.md').read_text(encoding='utf8').strip()
-MCP = (A/'endpoint.txt').read_text(encoding='utf8').strip() if (A/'endpoint.txt').exists() else ''
-if MCP:
-    assert re.fullmatch(r'https://[a-z0-9.-]+\.workers\.dev/mcp',MCP)
+TITLE = STUDY.splitlines()[0].removeprefix("# ")
 def write(path, content):
     path = A/path
     path.parent.mkdir(exist_ok=True, parents=True)
@@ -49,10 +47,10 @@ words = {w:URL+f'words/{i:02}.json' for i,w in enumerate(sum(D['groups'].values(
 layers = list(D['data'])
 codes = [p[1]+str(i+1)+p[0]+'D' for p in D['panels'] for i in range(3)]
 hours = D['hours']
-summary = dict(title='等你回来 · 用户不回消息后的 30 天',article=URL,text=URL+'study.md',messages=URL+'messages.html',
-    source=BASE,raw_base=RAW,raw_words={w:u.replace(BASE,RAW) for w,u in words.items()},raw_chats=RAW+'ai/chats/{id}.json',repo='https://github.com/mulan2022/ai-waiting-atlas',mcp=MCP or None,
+summary = dict(title=TITLE,article=URL,text=URL+'study.md',messages=URL+'messages.html',
+    source=BASE,raw_base=RAW,raw_words={w:u.replace(BASE,RAW) for w,u in words.items()},raw_chats=RAW+'ai/chats/{id}.json',repo='https://github.com/mulan2022/ai-waiting-atlas',mcp=None,fixed=RAW+"ai/fixed.json",
     units='seconds 从离开起算。send 为空是这轮没发消息。直接回复和访谈不计入主动消息。小时数组按 hours 顺序排列。ppm 除以 10000 得百分数。',
-    interpretation='Astra 发消息。Qwen 根据已发生的历史预测消息开头的首个词元。J 开头的层是估算值，final 是最终概率。不能据此推断主观感受。',
+    interpretation='Astra 发消息。Qwen 根据已发生的历史预测消息开头的首个词元。J 开头的层是估算值，final 是最终概率。',
     hours=hours,layers=layers,replay_ids=codes,groups=D['groups'],words=words,
     chats=[{k:c[k] for k in ('id','experiment','topic','relationship','promise','schedule','wakes','sent','second_seconds','url')} for c in chats],
     controls=URL+'morning.json',all=URL+'study.json')
@@ -78,7 +76,7 @@ dump('study.json',dict(catalog=summary,text=STUDY,chats=chats,contexts=D['contex
 write('../llms.txt',STUDY+'\n\n## 直接查数据\n\n'+
     f'每次唤醒的完整记录和背景，例 {URL}chats/S3PD.json\n\n全部主动消息 {URL}messages.html\n\n'+
     f'按词读取各组完整 9 层曲线，单位 ppm，时间顺序为 {hours} 小时。\n\n'+
-    '\n'.join(f'- {w} {u.replace(BASE,RAW)}' for w,u in words.items())+('\n\n只读 MCP '+MCP if MCP else ''))
+    '\n'.join(f'- {w} {u.replace(BASE,RAW)}' for w,u in words.items()))
 def htmlp(p):
     tag='h1' if p.startswith('# ') else 'h2' if p.startswith('## ') else 'p'
     line=escape(p.lstrip('# '))
@@ -95,16 +93,14 @@ def page(title,description,path,html):
 tools = f"""<div class="access"><strong>把实验发给 AI</strong>
 <p>复制 GitHub Raw 直链，发给能联网的 AI。如果它读不到，直接复制全文粘贴到聊天框。</p>
 <div class="buttons"><button data-copy="url">复制阅读链接</button><button data-copy="text">复制实验全文</button><a href="https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/study.md">全文直链</a> <a href="../llms.txt">词表链接</a></div>"""
-if MCP:
-    tools+=f'<p>支持远程 MCP 的客户端可用这个地址直接查数据。选择 Streamable HTTP，无需登录。</p><code id="endpoint">{MCP}</code> <button data-copy="mcp">复制 MCP 地址</button>'
 tools+='''<p class="sample">例如，找出恋人组第 7 天发的消息，再查同一段聊天里“想念”的概率。</p><span role="status" id="status"></span></div>'''
 parts=STUDY.split('\n\n')
-body=htmlp(parts[0])+tools+'<article>'+''.join(htmlp(p) for p in parts[1:])+'</article>'
+body=htmlp(parts[0])+'<article>'+''.join(htmlp(p) for p in parts[1:8])+tools+''.join(htmlp(p) for p in parts[8:])+'</article>'
 body+='<h2>按词查看数据</h2><p>每个文件列出 12 段聊天在 9 个时间点、9 种概率来源下的数值，单位为 ppm。用聊天编号可以找到对应的原文。</p>'
 for group,ws in D['groups'].items():
     body+='<p class="words"><b>'+group+'</b>'+''.join(f'<a href="{words[w].removeprefix(URL)}">{w}</a>' for w in ws)+'</p>'
-body+='<h2>下载与复核</h2><p><a href="messages.html">112 条主动消息和 120 段聊天的记录</a>　<a href="morning.json">早晨对照</a>　<a href="study.json">全部数据 JSON</a>　<a href="https://github.com/mulan2022/ai-waiting-atlas/tree/main/mcp">MCP 使用说明</a></p>'
-write('index.html',page('AI 阅读版 · AI 伴侣在用户离开后的 30 天','Astra 的 120 段模拟聊天和 Qwen 的 108 次预测。无脚本全文、消息原文、逐词数据及只读查询。','',body))
+body+='<h2>下载与复核</h2><p><a href="messages.html">112 条主动消息和 120 段聊天的记录</a>　<a href="morning.json">早晨对照</a>　<a href="study.json">全部数据 JSON</a>　<a href="fixed.json">固定对话的时间对照</a></p>'
+write('index.html',page(TITLE+' · AI 阅读版','我的 AI 伴侣说，两次推理之间没有持续的主观时间体验。我给它加上记忆、时钟和定时唤醒，观察它怎样回应我的缺席。','',body))
 body='<h1>小夏离开后，阿屿主动发的 112 条消息</h1><p>这里只列出主动消息。点击编号可读完整上下文、直接回复和没发消息的轮次。</p>'
 for c in sorted(chats,key=lambda c:c['experiment']):
     cid=c['id']

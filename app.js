@@ -217,7 +217,7 @@ function snapshot(id){
  (top?['▲ 想念','● 等待']:D.relationships.map((r,i)=>symbols[i]+' '+r)).forEach((v,i)=>tx(v,580+143*i,161,20,graph(id).colors[i]));
  const img=new Image();
  img.onload=()=>{ctx.drawImage(img,55,195);tx('Qwen3.8-27B 根据 Astra 的聊天记录做预测。横轴各点等距，纵轴使用对数刻度。',55,665,19);
- tx('只看开头的概率，无法判断 AI 有什么感受。'+(!top&&$('period').value==='0'?' 黄色标出次日 08:12，最可能的开头是“早”和“早安”。':''),55,702,18,'#69677c');
+ tx('概率指 Qwen 用这个词开头的可能性。'+(!top&&$('period').value==='0'?' 黄色标出次日 08:12，最可能的开头是“早”和“早安”。':''),55,702,18,'#69677c');
  canvas.toBlob(b=>download(b,'等你回来-'+(top?'想念和等待':word)+'.png'))};
  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(svg));
 }

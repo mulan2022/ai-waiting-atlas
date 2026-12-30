@@ -92,6 +92,21 @@ def scores(d):
             print(layer,word,'median day 30 / day 1:',round(median(ratios),5))
 
 
+def fixed_time():
+    study = json.loads((HERE.parent/'ai/fixed.json').read_text(encoding='utf8'))
+    assert study['hours'] == [1, 720] and study['layer'] == 'J56'
+    calendar, contrast = study['calendar'], study['contrast']
+    assert len(calendar) == len(contrast) == 24
+    assert len({(r['context'], r['date']) for r in calendar}) == 24
+    quiet = [r for r in contrast if r['empty_first'] == [True, True]]
+    assert len(quiet) == 10 and sum(r['condition'] == '普通任务' for r in quiet) == 4
+    for r in calendar + quiet:
+        assert r['想念'][1] > r['想念'][0] and r['等待'][1] < r['等待'][0]
+    for word, ratio in [('想念', 9.12), ('等待', 0.12)]:
+        assert round(median(r[word][1] / r[word][0] for r in calendar), 2) == ratio
+    print('Fixed dialogues: 24 calendar pairs and 10 silent comparisons verified.')
+
+
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Run Python without -O to enable checks.')
@@ -101,6 +116,7 @@ if __name__ == '__main__':
     data = load()
     astra(data)
     scores(data)
+    fixed_time()
     inputs = replay(data)
     assert len(inputs['rows']) == 108
     if args.prepare:
