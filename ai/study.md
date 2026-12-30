@@ -76,9 +76,17 @@ final 表示模型准备输出时算出的概率。J22、J27、J32、J36、J41�
 
 按聊天编号、词语和时间查数据 https://mulan2022.github.io/ai-waiting-atlas/ai/
 
-全部数据目录 https://mulan2022.github.io/ai-waiting-atlas/ai/catalog.json
+如果 github.io 无法访问，可以使用下面的 GitHub Raw 链接。
 
-示例聊天 https://mulan2022.github.io/ai-waiting-atlas/ai/chats/S3PD.json
+全部数据目录 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/catalog.json
+
+聊天、词表和对照的链接都可以用同样的方法换成直链。把网址开头 https://mulan2022.github.io/ai-waiting-atlas/ 换成 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ 即可。
+
+比如，要查看“想念”的全部曲线，打开 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/42.json
+
+按词查询链接清单 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/llms.txt
+
+示例聊天 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/chats/S3PD.json
 
 实验代码与测试 https://github.com/mulan2022/ai-waiting-atlas/tree/main/experiments
 

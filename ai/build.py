@@ -8,6 +8,7 @@ import re
 A = Path(__file__).resolve().parent
 BASE = 'https://mulan2022.github.io/ai-waiting-atlas/'
 URL = BASE + 'ai/'
+RAW = 'https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/'
 D = json.loads((A.parent/'data.js').read_text(encoding='utf8').split(' = ',1)[1].strip()[:-1])
 STUDY = (A/'study.md').read_text(encoding='utf8').strip()
 MCP = (A/'endpoint.txt').read_text(encoding='utf8').strip() if (A/'endpoint.txt').exists() else ''
@@ -19,7 +20,11 @@ def write(path, content):
     path.write_text(content.rstrip()+'\n', encoding='utf8',newline='\n')
 
 def dump(path, item):
-    write(path,json.dumps(item,ensure_ascii=False,separators=(',',':'),allow_nan=False))
+    # Search clients can silently drop a whole document if it is a single long line.
+    text=json.dumps(item,ensure_ascii=False,allow_nan=False,indent=None if path=='study.json' else 2)
+    if path.startswith('words/'):
+        text=re.sub(r'\[\s*([0-9][0-9.,eE+\-\s]+)\]',lambda m: '['+' '.join(m[1].split())+']',text)
+    write(path,text)
 
 def time(s, short):
     return (datetime(2026,10,20,20,12)+timedelta(seconds=s)).strftime('%H:%M:%S' if short else '%Y-%m-%d %H:%M:%S')
@@ -45,7 +50,7 @@ layers = list(D['data'])
 codes = [p[1]+str(i+1)+p[0]+'D' for p in D['panels'] for i in range(3)]
 hours = D['hours']
 summary = dict(title='等你回来 · 用户不回消息后的 30 天',article=URL,text=URL+'study.md',messages=URL+'messages.html',
-    source=BASE,repo='https://github.com/mulan2022/ai-waiting-atlas',mcp=MCP or None,
+    source=BASE,raw_base=RAW,raw_words={w:u.replace(BASE,RAW) for w,u in words.items()},raw_chats=RAW+'ai/chats/{id}.json',repo='https://github.com/mulan2022/ai-waiting-atlas',mcp=MCP or None,
     units='seconds 从离开起算。send 为空是这轮没发消息。直接回复和访谈不计入主动消息。小时数组按 hours 顺序排列。ppm 除以 10000 得百分数。',
     interpretation='Astra 发消息。Qwen 根据已发生的历史预测消息开头的首个词元。J 开头的层是估算值，final 是最终概率。不能据此推断主观感受。',
     hours=hours,layers=layers,replay_ids=codes,groups=D['groups'],words=words,
@@ -73,7 +78,7 @@ dump('study.json',dict(catalog=summary,text=STUDY,chats=chats,contexts=D['contex
 write('../llms.txt',STUDY+'\n\n## 直接查数据\n\n'+
     f'每次唤醒的完整记录和背景，例 {URL}chats/S3PD.json\n\n全部主动消息 {URL}messages.html\n\n'+
     f'按词读取各组完整 9 层曲线，单位 ppm，时间顺序为 {hours} 小时。\n\n'+
-    '\n'.join(f'- {w} {u}' for w,u in words.items())+('\n\n只读 MCP '+MCP if MCP else ''))
+    '\n'.join(f'- {w} {u.replace(BASE,RAW)}' for w,u in words.items())+('\n\n只读 MCP '+MCP if MCP else ''))
 def htmlp(p):
     tag='h1' if p.startswith('# ') else 'h2' if p.startswith('## ') else 'p'
     line=escape(p.lstrip('# '))
@@ -88,8 +93,8 @@ def page(title,description,path,html):
 <body><header><a href="../">← 实验网页</a><a href="./">AI 阅读版</a><a href="messages.html">消息原文</a><a href="catalog.json">数据目录</a></header>
 <main>{html}</main><footer>等你回来　·　模拟聊天研究　 /　 <a href="../">查看图表</a></footer><script src="copy.js"></script></body></html>"""
 tools = f"""<div class="access"><strong>把实验发给 AI</strong>
-<p>复制链接，发给能打开网页的 AI。如果它读不到，直接复制全文粘贴到聊天框。</p>
-<div class="buttons"><button data-copy="url">复制阅读链接</button><button data-copy="text">复制实验全文</button><a href="../llms.txt">纯文字版</a></div>"""
+<p>复制 GitHub Raw 直链，发给能联网的 AI。如果它读不到，直接复制全文粘贴到聊天框。</p>
+<div class="buttons"><button data-copy="url">复制阅读链接</button><button data-copy="text">复制实验全文</button><a href="https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/study.md">全文直链</a> <a href="../llms.txt">词表链接</a></div>"""
 if MCP:
     tools+=f'<p>支持远程 MCP 的客户端可用这个地址直接查数据。选择 Streamable HTTP，无需登录。</p><code id="endpoint">{MCP}</code> <button data-copy="mcp">复制 MCP 地址</button>'
 tools+='''<p class="sample">例如，找出恋人组第 7 天发的消息，再查同一段聊天里“想念”的概率。</p><span role="status" id="status"></span></div>'''

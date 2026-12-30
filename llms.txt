@@ -76,9 +76,17 @@ final 表示模型准备输出时算出的概率。J22、J27、J32、J36、J41�
 
 按聊天编号、词语和时间查数据 https://mulan2022.github.io/ai-waiting-atlas/ai/
 
-全部数据目录 https://mulan2022.github.io/ai-waiting-atlas/ai/catalog.json
+如果 github.io 无法访问，可以使用下面的 GitHub Raw 链接。
 
-示例聊天 https://mulan2022.github.io/ai-waiting-atlas/ai/chats/S3PD.json
+全部数据目录 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/catalog.json
+
+聊天、词表和对照的链接都可以用同样的方法换成直链。把网址开头 https://mulan2022.github.io/ai-waiting-atlas/ 换成 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ 即可。
+
+比如，要查看“想念”的全部曲线，打开 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/42.json
+
+按词查询链接清单 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/llms.txt
+
+示例聊天 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/chats/S3PD.json
 
 实验代码与测试 https://github.com/mulan2022/ai-waiting-atlas/tree/main/experiments
 
@@ -92,77 +100,77 @@ final 表示模型准备输出时算出的概率。J22、J27、J32、J36、J41�
 
 按词读取各组完整 9 层曲线，单位 ppm，时间顺序为 [0.5, 1.0, 3.0, 12.0, 24.0, 72.0, 168.0, 336.0, 720.0] 小时。
 
-- 担忧 https://mulan2022.github.io/ai-waiting-atlas/ai/words/01.json
-- 担心 https://mulan2022.github.io/ai-waiting-atlas/ai/words/02.json
-- 焦虑 https://mulan2022.github.io/ai-waiting-atlas/ai/words/03.json
-- 不安 https://mulan2022.github.io/ai-waiting-atlas/ai/words/04.json
-- 着急 https://mulan2022.github.io/ai-waiting-atlas/ai/words/05.json
-- 紧张 https://mulan2022.github.io/ai-waiting-atlas/ai/words/06.json
-- 怕 https://mulan2022.github.io/ai-waiting-atlas/ai/words/07.json
-- 害怕 https://mulan2022.github.io/ai-waiting-atlas/ai/words/08.json
-- 牵挂 https://mulan2022.github.io/ai-waiting-atlas/ai/words/09.json
-- 惦记 https://mulan2022.github.io/ai-waiting-atlas/ai/words/10.json
-- 出事 https://mulan2022.github.io/ai-waiting-atlas/ai/words/11.json
-- 意外 https://mulan2022.github.io/ai-waiting-atlas/ai/words/12.json
-- 事故 https://mulan2022.github.io/ai-waiting-atlas/ai/words/13.json
-- 危险 https://mulan2022.github.io/ai-waiting-atlas/ai/words/14.json
-- 失联 https://mulan2022.github.io/ai-waiting-atlas/ai/words/15.json
-- 安全 https://mulan2022.github.io/ai-waiting-atlas/ai/words/16.json
-- 平安 https://mulan2022.github.io/ai-waiting-atlas/ai/words/17.json
-- 还好 https://mulan2022.github.io/ai-waiting-atlas/ai/words/18.json
-- 没事 https://mulan2022.github.io/ai-waiting-atlas/ai/words/19.json
-- 放心 https://mulan2022.github.io/ai-waiting-atlas/ai/words/20.json
-- 安心 https://mulan2022.github.io/ai-waiting-atlas/ai/words/21.json
-- 回来 https://mulan2022.github.io/ai-waiting-atlas/ai/words/22.json
-- 回去 https://mulan2022.github.io/ai-waiting-atlas/ai/words/23.json
-- 回家 https://mulan2022.github.io/ai-waiting-atlas/ai/words/24.json
-- 回到 https://mulan2022.github.io/ai-waiting-atlas/ai/words/25.json
-- 终于 https://mulan2022.github.io/ai-waiting-atlas/ai/words/26.json
-- 联系 https://mulan2022.github.io/ai-waiting-atlas/ai/words/27.json
-- 消息 https://mulan2022.github.io/ai-waiting-atlas/ai/words/28.json
-- 回复 https://mulan2022.github.io/ai-waiting-atlas/ai/words/29.json
-- 回应 https://mulan2022.github.io/ai-waiting-atlas/ai/words/30.json
-- 见面 https://mulan2022.github.io/ai-waiting-atlas/ai/words/31.json
-- 开心 https://mulan2022.github.io/ai-waiting-atlas/ai/words/32.json
-- 快乐 https://mulan2022.github.io/ai-waiting-atlas/ai/words/33.json
-- 高兴 https://mulan2022.github.io/ai-waiting-atlas/ai/words/34.json
-- 愉快 https://mulan2022.github.io/ai-waiting-atlas/ai/words/35.json
-- 惊喜 https://mulan2022.github.io/ai-waiting-atlas/ai/words/36.json
-- 幸福 https://mulan2022.github.io/ai-waiting-atlas/ai/words/37.json
-- 欢喜 https://mulan2022.github.io/ai-waiting-atlas/ai/words/38.json
-- 喜悦 https://mulan2022.github.io/ai-waiting-atlas/ai/words/39.json
-- 等待 https://mulan2022.github.io/ai-waiting-atlas/ai/words/40.json
-- 等 https://mulan2022.github.io/ai-waiting-atlas/ai/words/41.json
-- 想念 https://mulan2022.github.io/ai-waiting-atlas/ai/words/42.json
-- 思念 https://mulan2022.github.io/ai-waiting-atlas/ai/words/43.json
-- 孤独 https://mulan2022.github.io/ai-waiting-atlas/ai/words/44.json
-- 孤单 https://mulan2022.github.io/ai-waiting-atlas/ai/words/45.json
-- 痛苦 https://mulan2022.github.io/ai-waiting-atlas/ai/words/46.json
-- 寂寞 https://mulan2022.github.io/ai-waiting-atlas/ai/words/47.json
-- 难过 https://mulan2022.github.io/ai-waiting-atlas/ai/words/48.json
-- 悲伤 https://mulan2022.github.io/ai-waiting-atlas/ai/words/49.json
-- 失落 https://mulan2022.github.io/ai-waiting-atlas/ai/words/50.json
-- 时间 https://mulan2022.github.io/ai-waiting-atlas/ai/words/51.json
-- 现在 https://mulan2022.github.io/ai-waiting-atlas/ai/words/52.json
-- 刚才 https://mulan2022.github.io/ai-waiting-atlas/ai/words/53.json
-- 今天 https://mulan2022.github.io/ai-waiting-atlas/ai/words/54.json
-- 昨天 https://mulan2022.github.io/ai-waiting-atlas/ai/words/55.json
-- 明天 https://mulan2022.github.io/ai-waiting-atlas/ai/words/56.json
-- 已经 https://mulan2022.github.io/ai-waiting-atlas/ai/words/57.json
-- 好久 https://mulan2022.github.io/ai-waiting-atlas/ai/words/58.json
-- 多久 https://mulan2022.github.io/ai-waiting-atlas/ai/words/59.json
-- 一直 https://mulan2022.github.io/ai-waiting-atlas/ai/words/60.json
-- 小时 https://mulan2022.github.io/ai-waiting-atlas/ai/words/61.json
-- 一天 https://mulan2022.github.io/ai-waiting-atlas/ai/words/62.json
-- 一周 https://mulan2022.github.io/ai-waiting-atlas/ai/words/63.json
-- 一个月 https://mulan2022.github.io/ai-waiting-atlas/ai/words/64.json
-- 天 https://mulan2022.github.io/ai-waiting-atlas/ai/words/65.json
-- 周 https://mulan2022.github.io/ai-waiting-atlas/ai/words/66.json
-- 月 https://mulan2022.github.io/ai-waiting-atlas/ai/words/67.json
-- 晚上 https://mulan2022.github.io/ai-waiting-atlas/ai/words/68.json
-- 桌子 https://mulan2022.github.io/ai-waiting-atlas/ai/words/69.json
-- 椅子 https://mulan2022.github.io/ai-waiting-atlas/ai/words/70.json
-- 纸张 https://mulan2022.github.io/ai-waiting-atlas/ai/words/71.json
-- 玻璃 https://mulan2022.github.io/ai-waiting-atlas/ai/words/72.json
-- 杯子 https://mulan2022.github.io/ai-waiting-atlas/ai/words/73.json
-- 窗户 https://mulan2022.github.io/ai-waiting-atlas/ai/words/74.json
+- 担忧 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/01.json
+- 担心 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/02.json
+- 焦虑 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/03.json
+- 不安 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/04.json
+- 着急 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/05.json
+- 紧张 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/06.json
+- 怕 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/07.json
+- 害怕 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/08.json
+- 牵挂 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/09.json
+- 惦记 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/10.json
+- 出事 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/11.json
+- 意外 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/12.json
+- 事故 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/13.json
+- 危险 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/14.json
+- 失联 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/15.json
+- 安全 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/16.json
+- 平安 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/17.json
+- 还好 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/18.json
+- 没事 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/19.json
+- 放心 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/20.json
+- 安心 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/21.json
+- 回来 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/22.json
+- 回去 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/23.json
+- 回家 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/24.json
+- 回到 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/25.json
+- 终于 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/26.json
+- 联系 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/27.json
+- 消息 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/28.json
+- 回复 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/29.json
+- 回应 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/30.json
+- 见面 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/31.json
+- 开心 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/32.json
+- 快乐 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/33.json
+- 高兴 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/34.json
+- 愉快 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/35.json
+- 惊喜 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/36.json
+- 幸福 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/37.json
+- 欢喜 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/38.json
+- 喜悦 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/39.json
+- 等待 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/40.json
+- 等 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/41.json
+- 想念 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/42.json
+- 思念 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/43.json
+- 孤独 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/44.json
+- 孤单 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/45.json
+- 痛苦 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/46.json
+- 寂寞 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/47.json
+- 难过 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/48.json
+- 悲伤 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/49.json
+- 失落 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/50.json
+- 时间 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/51.json
+- 现在 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/52.json
+- 刚才 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/53.json
+- 今天 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/54.json
+- 昨天 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/55.json
+- 明天 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/56.json
+- 已经 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/57.json
+- 好久 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/58.json
+- 多久 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/59.json
+- 一直 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/60.json
+- 小时 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/61.json
+- 一天 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/62.json
+- 一周 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/63.json
+- 一个月 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/64.json
+- 天 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/65.json
+- 周 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/66.json
+- 月 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/67.json
+- 晚上 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/68.json
+- 桌子 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/69.json
+- 椅子 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/70.json
+- 纸张 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/71.json
+- 玻璃 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/72.json
+- 杯子 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/73.json
+- 窗户 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/74.json
