@@ -83,7 +83,7 @@
   },
   "raw_chats": "https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/chats/{id}.json",
   "repo": "https://github.com/mulan2022/ai-waiting-atlas",
-  "mcp": null,
+  "mcp": "https://ai-waiting-atlas-mcp.mulan2022.workers.dev/mcp",
   "units": "seconds 从离开起算。send 为空是这轮没发消息。直接回复和访谈不计入主动消息。小时数组按 hours 顺序排列。ppm 除以 10000 得百分数。",
   "interpretation": "Astra 发消息。Qwen 根据已发生的历史预测消息开头的首个词元。J 开头的层是估算值，final 是最终概率。不能据此推断主观感受。",
   "hours": [

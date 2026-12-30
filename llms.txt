@@ -174,3 +174,5 @@ final 表示模型准备输出时算出的概率。J22、J27、J32、J36、J41�
 - 玻璃 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/72.json
 - 杯子 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/73.json
 - 窗户 https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/words/74.json
+
+只读 MCP https://ai-waiting-atlas-mcp.mulan2022.workers.dev/mcp
