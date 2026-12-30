@@ -16,3 +16,7 @@ experiments/qwen/timeline_input.json
 *.npy
 *.safetensors
 room-*/
+node_modules/
+.wrangler/
+.dev.vars*
+.env

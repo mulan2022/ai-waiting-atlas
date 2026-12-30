@@ -131,6 +131,9 @@ header{background:#fdfcf9f2}
 h1{font-family:"Songti SC",SimSun,serif;letter-spacing:.025em;font-size:clamp(35px,4.3vw,55px);margin:22px 0 12px}
 h2{font-size:clamp(25px,3vw,34px)}
 h3{line-height:1.5}
+.intro .jump{display:flex;flex-wrap:wrap;gap:0 20px;max-width:100%}
+.intro .jump .cta{white-space:nowrap}
+@media(max-width:470px){.intro .jump{gap:0 13px}.intro .jump .cta{font-size:13px}}
 .intro .cta{background:none;color:#fff3d9;padding:0;border-bottom:1px solid #ecddcc8c;border-radius:0;font-weight:500}
 article{max-width:948px;margin:auto}
 article .prose,article .lead,article>section>h2,article>section>.eyebrow,.contents,article>section>.stats,article>section>.note{max-width:732px;margin-inline:auto}

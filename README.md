@@ -1,5 +1,7 @@
 # 等你回来 · 用户不回消息后的 30 天
 
+[AI 阅读版](https://mulan2022.github.io/ai-waiting-atlas/ai/) · [纯文字全文](https://mulan2022.github.io/ai-waiting-atlas/llms.txt) · [消息原文](https://mulan2022.github.io/ai-waiting-atlas/ai/messages.html) · [按词和聊天编号取数据](https://mulan2022.github.io/ai-waiting-atlas/ai/catalog.json) · [只读 MCP](mcp/)
+
 **[打开实验网页](https://mulan2022.github.io/ai-waiting-atlas/)** · [实验代码和运行说明](experiments/) · [下载逐词结果（CSV 压缩包）](experiments/scores.csv.gz)
 
 小夏说要去阳台浇花，之后就没再回复。我们让 AI 扮演阿屿，定时告诉它现在几点、有没有新消息。阿屿可以发消息，也可以什么都不发。聊天中的人物和记忆都是虚构的，时间由程序模拟。

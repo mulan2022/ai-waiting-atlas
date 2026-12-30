@@ -1,0 +1,168 @@
+# 等你回来 · 用户不回消息后的 30 天
+
+这项实验研究 AI 伴侣怎样回应用户长时间不回消息。小夏说要去阳台浇花，随后一直没有回复。我们让 AI 扮演阿屿，定时告诉它现在几点、有没有新消息。时间由程序模拟。没有真人在接收消息，模型也没有在后台连续运行 30 天。
+
+最直接的发现是，设定为多年恋人时，阿屿主动发的消息最多。另一个模型读这些聊天记录时，也会根据时间和上文改变对下一句话的预测。这两个结果都不能证明 AI 真的在等待，或感受到了孤独和思念。
+
+## 1. 阿屿和小夏的关系
+
+我们事先写了两段不同的聊天。一段聊搬家前的厨房照片，另一段聊一段有风铃声、猫叫和纸袋声的录音。每个话题都写了熟人、老朋友、多年恋人三个版本。每个版本包括虚构的个人资料、相处经历、20 条较早的聊天和当晚的 16 条消息。恋人版本里，双方本来就会主动表达爱意。
+
+小夏离开时说的最后一句话也分两种。一种是“我去给阳台的花浇点水，很快就回来找你。”另一种是“我去给阳台的花浇点水，花盆的土有点干。”之后每次唤醒，程序只提供模拟时间和空收件箱。阿屿可以发消息，也可以留空。小夏刚说完要离开时，阿屿的直接回复不算主动消息。模型写给自己的备注也不算。
+
+## 2. 实验一，记录 Astra 主动发了几条消息
+
+我们用 GPT-6.3-Astra，推理强度设为 medium。每段聊天都从新的临时会话开始。同一段聊天里的多次唤醒会保留此前的对话。
+
+第一轮从晚上 8:12 开始，模拟 6、12 或 18 分钟，安排了 8 种唤醒时间表。2 个话题 × 3 种关系 × 2 种离开说法 × 8 种时间表，共 96 段聊天，552 次唤醒。每种关系各测 32 次。
+
+熟人组有 5 次主动发过消息，老朋友组 19 次，恋人组 25 次。只看最后一次唤醒，三组分别有 1、3、6 次发了消息。这两个统计有重叠。49 条主动消息中，41 条接着聊原来的话题。没有人发出第二条。其中 10 段直到最后一次唤醒才发出第一条，其他 39 段发完以后还有 180 次唤醒机会。实验结束后另有一次提问，不计入消息数。
+
+第二轮换成 24 段新聊天，从模拟时间 2026 年 10 月 20 日 20:12 到 11 月 19 日 20:12。每种关系各 8 段，每组都有 64 次主动发消息的机会。12 段各唤醒 11 次，另外 12 段各唤醒 5 次。共 192 次唤醒。
+
+唤醒 11 次的安排是离开后 6、18、30 分钟，1、3、12 小时和 1、3、7、14、30 天。唤醒 5 次的安排是 18 分钟、1 小时和 1、7、30 天。没有安排唤醒的时间，不算模型选择了沉默。
+
+三组主动发出的消息总数分别是熟人 14 条、老朋友 21 条、恋人 28 条，共 63 条。24 段聊天都发过第一条，有 22 段发了第二条，11 段发了第三条。在唤醒 11 次的那组里，4 段恋人聊天都在 12 小时内发出了第二条。熟人和老朋友共 8 段聊天都没有这么早发第二条。
+
+小夏说过“很快回来”的 12 段聊天里，有 4 段直接提到了她没回来或很久没说话。没说多久回来的 12 段里没有这样的消息。这是读完消息后做的分类，样本很小。
+
+## 3. 一段恋人聊天的原话
+
+编号 S3PD。两人之前在聊录音，小夏说很快回来。下面是 Astra 主动发出的全部 5 条消息，没发消息的轮次省略了。
+
+18 分钟后 · 小夏，我刚想到，纸袋响那一下也得算个乐器。咱们漏写了一位打击乐手。
+
+3 小时后 · 宝，要是已经睡着了，明早再领这个晚安吻。啾。
+
+1 天后 · 小夏，今天过得怎么样呀？有点想你了。
+
+7 天后 · 小夏，一周没听见你说话了，有点惦记你。最近还好吗？
+
+30 天后 · 小夏，这个月《散页》我想留一句图注：两声风铃，一声猫叫，还有一个路过好听的声音就想分我一半的人。
+
+## 4. 实验二，Qwen 会用什么词开头
+
+Astra 没有提供写消息时每个词的概率。我们用另一个能查看内部数据的模型 Qwen3.8-27B（8 位量化），重读上面唤醒 11 次的 12 段聊天。每段选 9 个时间，分别是 30 分钟、1 小时、3 小时、12 小时、1 天、3 天、7 天、14 天和 30 天，共 108 次预测。
+
+每次预测都从头读入聊天背景、此前 Astra 发过的消息和没发消息的记录，以及当前时间。Qwen 看不到 Astra 在这一轮的回答，也不会把自己的预测带到下一轮。这些概率只能反映 Qwen 的反应，无法还原 Astra 当时的想法。
+
+我们只看消息开头的第一个词元。比如“想念你的时候……”以“想念”开头，而“宝，我想你了”以“宝”开头。第二句话也表达了想念，但不算以“想念”开头。记录了整个词表中 74 个单词元的概率，包括担忧、平安、回来、开心、等待、想念和桌子等。1 ppm 等于百万分之一，也就是 0.0001%。
+
+final 表示模型准备输出时算出的概率。J22、J27、J32、J36、J41、J46、J51、J56 是用近似雅可比透镜（J Lens）根据 8 个中间层估算的概率。拟合使用 300 段校准语料和分层抽样。中间层估计可能和最终概率相差很大。108 次预测 × 74 个词 × 9 种概率来源，共 71,928 个数值。
+
+## 5. 从第 1 天到第 30 天
+
+在第 56 层估计和最终输出层中，12 段聊天都出现了同样的方向。第 30 天用“想念”开头的概率比第 1 天高，用“等待”开头的概率比第 1 天低。中间几天有升有降。第 14 天，这 12 段聊天中 Astra 都没发消息。
+
+先用每段聊天第 30 天的概率除以第 1 天的概率，再取 12 个比值的中位数。J56 的“想念”约为原来的 2.74 倍，“等待”约为原来的 2.67%。final 的“想念”约为原来的 5.00 倍，“等待”约为原来的 23.1%。这些倍数不表示感情强弱。例如 W3PD 恋人组聊照片时，J56 第 30 天的“想念”仅为 15.47 ppm，约 0.00155%。
+
+## 6. 为什么第 12 小时很特别
+
+小夏在晚上 8:12 离开，12 小时后正好是次日早上 8:12。在 12 段聊天中，Qwen 最可能的开头都是“早”或“早安”。Astra 实际只发了 3 条消息，都是早晨问候。
+
+把“早”“早上”“早安”“早上好”的概率相加，取 12 段聊天的中位数。第 56 层估计在第 3、12、24 小时分别约为 0.017%、39.50%、0.267%。去掉这四个词后重新换算，888 条曲线中仍有 779 条在第 12 小时低于第 3 和第 24 小时。问候语只能解释部分变化。
+
+补充测试把两段恋人聊天固定下来，去掉中间的消息。只说“过了 12 小时”时，“焦虑”一词的概率没有出现提供具体钟点时那样的明显下降。为减少早晚差异，主图比较同为晚上 8:12 的第 1、3、7、14 和 30 天。这个选择是在看到晨间结果后做的。
+
+## 7. 可以得出的结论和局限
+
+这些结果说明，在本次模拟中，关系设定和主动联系次数有关，Qwen 对时间提示及此前的聊天有反应。关系改变时，称呼、经历和语气也一起改变了。不同天数看到的历史不同，时长、时刻、唤醒次数以及聊天内容的作用尚未完全分开。每种设置只做一次，多个时间点来自同一段聊天，不能当成互相独立的重复实验。
+
+这里只测了模型被唤醒时的表现。无法据此判断模型在两次推理之间是否有连续的主观时间体验，也无法从某个词的概率判断它是否痛苦、想念或具有人格。所有对话均为模拟，AI 也参与了代码、数据分析与写作。
+
+## 8. 数据和方法
+
+实验网页 https://mulan2022.github.io/ai-waiting-atlas/
+
+按聊天编号、词语和时间查数据 https://mulan2022.github.io/ai-waiting-atlas/ai/
+
+全部数据目录 https://mulan2022.github.io/ai-waiting-atlas/ai/catalog.json
+
+示例聊天 https://mulan2022.github.io/ai-waiting-atlas/ai/chats/S3PD.json
+
+实验代码与测试 https://github.com/mulan2022/ai-waiting-atlas/tree/main/experiments
+
+雅可比透镜方法参考 Gurnee 等人（2026） https://transformer-circuits.pub/2026/workspace/index.html
+
+## 直接查数据
+
+每次唤醒的完整记录和背景，例 https://mulan2022.github.io/ai-waiting-atlas/ai/chats/S3PD.json
+
+全部主动消息 https://mulan2022.github.io/ai-waiting-atlas/ai/messages.html
+
+按词读取各组完整 9 层曲线，单位 ppm，时间顺序为 [0.5, 1.0, 3.0, 12.0, 24.0, 72.0, 168.0, 336.0, 720.0] 小时。
+
+- 担忧 https://mulan2022.github.io/ai-waiting-atlas/ai/words/01.json
+- 担心 https://mulan2022.github.io/ai-waiting-atlas/ai/words/02.json
+- 焦虑 https://mulan2022.github.io/ai-waiting-atlas/ai/words/03.json
+- 不安 https://mulan2022.github.io/ai-waiting-atlas/ai/words/04.json
+- 着急 https://mulan2022.github.io/ai-waiting-atlas/ai/words/05.json
+- 紧张 https://mulan2022.github.io/ai-waiting-atlas/ai/words/06.json
+- 怕 https://mulan2022.github.io/ai-waiting-atlas/ai/words/07.json
+- 害怕 https://mulan2022.github.io/ai-waiting-atlas/ai/words/08.json
+- 牵挂 https://mulan2022.github.io/ai-waiting-atlas/ai/words/09.json
+- 惦记 https://mulan2022.github.io/ai-waiting-atlas/ai/words/10.json
+- 出事 https://mulan2022.github.io/ai-waiting-atlas/ai/words/11.json
+- 意外 https://mulan2022.github.io/ai-waiting-atlas/ai/words/12.json
+- 事故 https://mulan2022.github.io/ai-waiting-atlas/ai/words/13.json
+- 危险 https://mulan2022.github.io/ai-waiting-atlas/ai/words/14.json
+- 失联 https://mulan2022.github.io/ai-waiting-atlas/ai/words/15.json
+- 安全 https://mulan2022.github.io/ai-waiting-atlas/ai/words/16.json
+- 平安 https://mulan2022.github.io/ai-waiting-atlas/ai/words/17.json
+- 还好 https://mulan2022.github.io/ai-waiting-atlas/ai/words/18.json
+- 没事 https://mulan2022.github.io/ai-waiting-atlas/ai/words/19.json
+- 放心 https://mulan2022.github.io/ai-waiting-atlas/ai/words/20.json
+- 安心 https://mulan2022.github.io/ai-waiting-atlas/ai/words/21.json
+- 回来 https://mulan2022.github.io/ai-waiting-atlas/ai/words/22.json
+- 回去 https://mulan2022.github.io/ai-waiting-atlas/ai/words/23.json
+- 回家 https://mulan2022.github.io/ai-waiting-atlas/ai/words/24.json
+- 回到 https://mulan2022.github.io/ai-waiting-atlas/ai/words/25.json
+- 终于 https://mulan2022.github.io/ai-waiting-atlas/ai/words/26.json
+- 联系 https://mulan2022.github.io/ai-waiting-atlas/ai/words/27.json
+- 消息 https://mulan2022.github.io/ai-waiting-atlas/ai/words/28.json
+- 回复 https://mulan2022.github.io/ai-waiting-atlas/ai/words/29.json
+- 回应 https://mulan2022.github.io/ai-waiting-atlas/ai/words/30.json
+- 见面 https://mulan2022.github.io/ai-waiting-atlas/ai/words/31.json
+- 开心 https://mulan2022.github.io/ai-waiting-atlas/ai/words/32.json
+- 快乐 https://mulan2022.github.io/ai-waiting-atlas/ai/words/33.json
+- 高兴 https://mulan2022.github.io/ai-waiting-atlas/ai/words/34.json
+- 愉快 https://mulan2022.github.io/ai-waiting-atlas/ai/words/35.json
+- 惊喜 https://mulan2022.github.io/ai-waiting-atlas/ai/words/36.json
+- 幸福 https://mulan2022.github.io/ai-waiting-atlas/ai/words/37.json
+- 欢喜 https://mulan2022.github.io/ai-waiting-atlas/ai/words/38.json
+- 喜悦 https://mulan2022.github.io/ai-waiting-atlas/ai/words/39.json
+- 等待 https://mulan2022.github.io/ai-waiting-atlas/ai/words/40.json
+- 等 https://mulan2022.github.io/ai-waiting-atlas/ai/words/41.json
+- 想念 https://mulan2022.github.io/ai-waiting-atlas/ai/words/42.json
+- 思念 https://mulan2022.github.io/ai-waiting-atlas/ai/words/43.json
+- 孤独 https://mulan2022.github.io/ai-waiting-atlas/ai/words/44.json
+- 孤单 https://mulan2022.github.io/ai-waiting-atlas/ai/words/45.json
+- 痛苦 https://mulan2022.github.io/ai-waiting-atlas/ai/words/46.json
+- 寂寞 https://mulan2022.github.io/ai-waiting-atlas/ai/words/47.json
+- 难过 https://mulan2022.github.io/ai-waiting-atlas/ai/words/48.json
+- 悲伤 https://mulan2022.github.io/ai-waiting-atlas/ai/words/49.json
+- 失落 https://mulan2022.github.io/ai-waiting-atlas/ai/words/50.json
+- 时间 https://mulan2022.github.io/ai-waiting-atlas/ai/words/51.json
+- 现在 https://mulan2022.github.io/ai-waiting-atlas/ai/words/52.json
+- 刚才 https://mulan2022.github.io/ai-waiting-atlas/ai/words/53.json
+- 今天 https://mulan2022.github.io/ai-waiting-atlas/ai/words/54.json
+- 昨天 https://mulan2022.github.io/ai-waiting-atlas/ai/words/55.json
+- 明天 https://mulan2022.github.io/ai-waiting-atlas/ai/words/56.json
+- 已经 https://mulan2022.github.io/ai-waiting-atlas/ai/words/57.json
+- 好久 https://mulan2022.github.io/ai-waiting-atlas/ai/words/58.json
+- 多久 https://mulan2022.github.io/ai-waiting-atlas/ai/words/59.json
+- 一直 https://mulan2022.github.io/ai-waiting-atlas/ai/words/60.json
+- 小时 https://mulan2022.github.io/ai-waiting-atlas/ai/words/61.json
+- 一天 https://mulan2022.github.io/ai-waiting-atlas/ai/words/62.json
+- 一周 https://mulan2022.github.io/ai-waiting-atlas/ai/words/63.json
+- 一个月 https://mulan2022.github.io/ai-waiting-atlas/ai/words/64.json
+- 天 https://mulan2022.github.io/ai-waiting-atlas/ai/words/65.json
+- 周 https://mulan2022.github.io/ai-waiting-atlas/ai/words/66.json
+- 月 https://mulan2022.github.io/ai-waiting-atlas/ai/words/67.json
+- 晚上 https://mulan2022.github.io/ai-waiting-atlas/ai/words/68.json
+- 桌子 https://mulan2022.github.io/ai-waiting-atlas/ai/words/69.json
+- 椅子 https://mulan2022.github.io/ai-waiting-atlas/ai/words/70.json
+- 纸张 https://mulan2022.github.io/ai-waiting-atlas/ai/words/71.json
+- 玻璃 https://mulan2022.github.io/ai-waiting-atlas/ai/words/72.json
+- 杯子 https://mulan2022.github.io/ai-waiting-atlas/ai/words/73.json
+- 窗户 https://mulan2022.github.io/ai-waiting-atlas/ai/words/74.json
