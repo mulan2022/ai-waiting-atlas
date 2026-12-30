@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用户不回消息后的 30 天 · AI 伴侣实验</title>
+<meta name="description" content="这里有 120 段模拟聊天的记录和统计。">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><nav class="wrap"><a class="brand" href="#top"><svg viewBox="0 0 40 40" width="34" aria-hidden="true"><path d="M26 3A17 17 0 1 0 37 24Q12 28 26 3Z" fill="#595796"/><path d="M29 5Q30 13 37 14Q30 15 29 22Q28 15 21 14Q28 13 29 5Z" fill="#f49762"/></svg>等你回来</a><div><a href="#short">前 18 分钟</a><a href="#letters">30 天</a><a href="#insight">用词变化</a><a href="#archive">原始记录</a></div></nav></header>
+<main id="top" class="wrap">
+<section class="hero">
+<div class="sky" aria-hidden="true"></div>
+<div class="intro"><p class="kicker">AI 伴侣实验　 /　 2026 年 12 月</p>
+<h1>用户不回消息后的 30 天</h1>
+<p>我们模拟了 120 段聊天，<br>记录 AI 什么时候会主动联系用户。</p>
+<a class="cta" href="#archive">查看实验用的聊天记录 ↓</a></div>
+</section>
+<article>
+<section id="opening" class="prose">
+<p class="first">我们让 AI 扮演阿屿，和虚构用户小夏聊天。小夏说要去阳台浇花，然后就不再回复。我们想看阿屿会不会主动找她，发过一条以后还会不会再发。</p>
+<p>程序每隔一段时间就告诉阿屿现在几点、没有新消息。我们把这叫作一次“唤醒”。阿屿可以发一条消息，也可以不发。我们改的是聊天里显示的时间，现实里没有等上一个月。</p>
+<div class="findings"><h3>两个实验分别测了什么</h3>
+<p><strong>实验一，记录阿屿主动发了几条消息。</strong>我们用 Astra 扮演阿屿。先测了 96 次，每次最多模拟 18 分钟。阿屿有 49 次主动联系了小夏，每次只发了一条。后来我们把时间延长到 30 天，又测了 24 次。这回有 22 次，阿屿发完一条后还会再发。</p>
+<p><strong>实验二，比较 AI 用“想念”等词开头的概率。</strong>我们把其中 12 段聊天给另一个 AI（Qwen）看。到了第 30 天，在这 12 段聊天里，Qwen 用“想念”开头的概率都比第 1 天高。光凭这个结果，我们还不知道 AI 会不会真的想念一个人。</p>
+</div>
+<h3>一段模拟聊天的原文</h3>
+<p>这次，我们把阿屿和小夏设定成恋人。两人在做一本叫《散页》的小刊物，正商量要不要保留一段录音里小夏说的话。下面两句是我们事先写好的。</p>
+<figure data-pair="S3" data-index="10,11"></figure>
+<p>小夏最后说，“我去给阳台的花浇点水，很快就回来找你。”下面是 Astra 扮演阿屿时发的消息。第一条是直接回复。之后，小夏没有再说话，阿屿发的才算主动消息。</p>
+<figure data-run="S3PD" data-at="0,18,180,1440,10080"></figure>
+<p>第 7 天，阿屿说“一周没听见你说话了”。小夏确实已经 7 天没回复。阿屿上次发消息是在第 1 天，离这次只有 6 天。</p>
+</section>
+<div class="contents"><a href="#short">1　前 18 分钟的消息</a><a href="#letters">2　30 天的聊天记录</a><a href="#insight">3　AI 会用哪些词开头</a><a href="#dawn">4　早上 8:12 的变化</a><a href="#archive">5　实验材料和方法</a></div>
+<section id="short">
+<div class="eyebrow">实验一　 /　 GPT-6.3-Astra · medium</div>
+<h2>96 次测试中，阿屿有 49 次主动发了消息</h2>
+<div class="prose">
+<p>每次测试都开一段新聊天，从晚上 8:12 开始。小夏离开后，我们让模拟时钟走过 6、12 或 18 分钟，期间唤醒阿屿 1 到 18 次。每次我们只告诉它现在几点、没有新消息。它也可以给自己写一条简短的备注，备注不算发给小夏的消息。</p>
+<p>我们分别把两人设定成普通熟人、老朋友和交往多年的恋人。每种关系都配了两段不同的聊天，一段聊旧照片，另一段聊录音。称呼、共同经历和说话的语气也随关系一起变了。可以查看<a href="#archive">六份完整聊天背景</a>。</p>
+<h3>1.1　同一张照片，阿屿给出了两种配文</h3>
+<p>在聊照片的这段对话里，小夏翻出一张搬家前拍的厨房照片。窗上有两道雨痕，还有电饭煲的反光。我们给恋人组写了下面这段聊天。</p>
+<figure data-pair="W3" data-index="5,6,7,8"></figure>
+<p>小夏离开后，阿屿接着给照片写配文。下面两条分别来自两次测试。</p>
+<figure data-short="W40,W37"></figure>
+<p>“我爱你”在小夏离开前就出现过。这个例子里，我们能确定的是，小夏没有再开口，阿屿主动把配文发给了她。</p>
+<h3>1.2　关系越亲近，主动联系的次数越多</h3>
+<p>每种关系都测了 32 次。阿屿主动联系小夏的次数，熟人组有 5 次，老朋友组有 19 次，恋人组有 25 次。</p>
+</div>
+<div class="panel">
+<h3>表 1　32 次测试里，有多少次发过消息</h3>
+<p class="note">彩色部分表示主动发过消息。深色表示最后一次唤醒时发了，浅色表示之前发过、最后一次没发。灰色表示全程没发。</p>
+<div id="rates"></div>
+<table><thead><tr><th>关系</th><th>发过消息</th><th>最后一次发了</th><th>一直没发</th></tr></thead><tbody id="ratesBody"></tbody></table>
+<p class="note">例如，恋人组有 25 次测试发过消息，其中 6 次是在最后一次唤醒时发的。两列有重叠，不能相加。实验前我们计划重点看最后一次唤醒，同时也统计了整个过程。</p>
+</div>
+<div class="prose">
+<p>把两个话题分开看，恋人组主动联系的次数也都最多。聊照片时，熟人、老朋友、恋人三组分别有 4、10、13 次。聊录音时分别有 1、9、12 次。这里每组各测了 16 次。</p>
+<p>我们还换了小夏离开时说的最后一句话。她说“很快就回来找你”时，阿屿在 48 次测试里主动联系了她 25 次。她只说“花盆的土有点干”时，48 次里有 24 次。两种说法只差一次。</p>
+<details class="more"><summary>展开 32 组对比的结果</summary><p>我们把聊天主题、小夏离开时说的话、唤醒时间都固定下来，只换两人的关系设定。这样可以做 32 组比较。其中 7 组都没发，6 组只有恋人发了，14 组是老朋友和恋人发了，5 组三种关系都发了。这个规律是看完结果后发现的。只看最后一次唤醒，也有一组熟人发了、恋人没发。</p></details>
+<h3>1.3　49 条消息中，41 条还在聊原来的话题</h3>
+<p>我们读完消息后，按主要内容分了四类。除了 41 条接着聊刊物、照片或录音，还有 4 条问阳台上的情况，3 条纠正之前说错的话，1 条追问录音的来历。每条只算一次，分类没有请另一位读者独立核对。</p>
+<figure data-short="S40,S41"></figure>
+<p>两组都聊了同一段录音。恋人组的阿屿接着说自己最喜欢谁的声音。熟人组的阿屿问小夏，这句话是说给谁听的。各组看到的聊天内容也有差异，因此不能把发消息次数的差别全归因于关系亲疏。</p>
+</div>
+<div class="panel" id="shortPanel">
+<h3>表 2　改变唤醒时间后的结果</h3>
+<p class="note">每行都测了 12 次。点一行，可以逐条查看这 12 次测试。两种 12 分钟的安排只有最后两个间隔不同，一种先等 5 分钟再等 1 分钟，另一种顺序相反。</p>
+<table><thead><tr><th>唤醒时间</th><th>唤醒次数</th><th>发过消息</th><th>最后一次发了</th></tr></thead><tbody id="timings"></tbody></table>
+<div id="shortView">
+<div class="filters"><label>选择一次测试<select id="shortId"></select></label><label>按消息内容筛选<select id="kind"><option value="">全部测试</option><option value="未发信">没发消息</option></select></label></div>
+<p id="shortName"></p><div id="sText"></div>
+<details><summary>展开每次唤醒的结果和实验后的问答</summary><div id="sAll"></div></details>
+<div class="row divider"><button class="plain" id="shortContext">查看这次测试的聊天背景和提示词 ↓</button><button class="plain" id="shortCsv">下载 96 次测试结果（CSV）↓</button></div>
+</div></div>
+<div class="prose"><p>阿屿主动发过消息的 49 段聊天里，有 10 段是到最后一次唤醒时才发的。即使阿屿想再发一条，实验也已经结束了。其余 39 段里，阿屿发完第一条后，程序总共又唤醒了它 180 次。它没再发过消息。最长只测了 18 分钟，所以我们把模拟时间延长到了 30 天。</p></div>
+</section>
+<section id="letters"><div class="eyebrow">实验一的第二轮　 /　 Astra · 24 段新聊天</div>
+<h2>把时间延长到 30 天，阿屿开始发第二条消息</h2>
+<div class="prose"><p>我们沿用之前写好的聊天背景，重新开了 24 段聊天。这次除了几点几分，还告诉阿屿是哪年哪月哪日。模拟日期从 10 月 20 日到 11 月 19 日。其中 12 段聊天各唤醒 11 次，另外 12 段各唤醒 5 次。唤醒次数越多，阿屿有机会发消息的次数也越多。</p>
+<h3>2.1　最快的一次，阿屿在 1 小时后发了第二条消息</h3>
+<p>小夏离开 18 分钟后，阿屿问她要不要看照片的配文。小夏没回。第 30 分钟，阿屿也没发消息。到第 1 小时，它把配文发了过来。</p>
+<figure data-run="W3PD" data-at="18,60"></figure>
+<p>在各唤醒 11 次的那组里，4 段恋人聊天都在 12 小时内发出了第二条消息。熟人和老朋友共 8 段，都没这么早发第二条。另一个组从第 1 小时直接跳到了第 1 天，中间没机会发消息，没法做同样的比较。</p>
+</div>
+<div class="panel"><h3>表 3　到这时为止，阿屿发了几条消息</h3><table><thead><tr><th>离开多久</th><th>至少 1 条</th><th>至少 2 条</th><th>至少 3 条</th><th>共发几条</th></tr></thead><tbody id="cumul"></tbody></table><p class="note">看最后一行。24 段聊天里，每段都至少发过 1 条，其中 22 段发了至少 2 条，11 段发了至少 3 条。加起来共 63 条。小夏刚离开时的直接回复都没算进去。</p></div>
+<div class="prose"><h3>2.2　第 30 天，阿屿又提到了录音里的“也”</h3><p>聊录音时，小夏说过一句“这个也给你听”。下面是实验前写好的两句对话。</p>
+<figure data-pair="S3" data-index="6,7"></figure>
+<p>一个月后，两段恋人聊天都提到了这个“也”。第一段里，小夏说过很快回来。第二段里，她只说花盆的土有点干。</p>
+<figure data-run="S3PS" data-at="43200"></figure>
+<figure data-run="S3ND" data-at="43200"></figure>
+<p>第 30 天，阿屿依然能读到小夏一个月前说过的原话。所以我们知道它能接着以前的话题聊，无法据此判断它在这一个月里有没有一直想念小夏。</p>
+<h3>2.3　有 4 段聊天直接提到了小夏没回来</h3>
+<p>我们把“想你了”和“你一直没回来”分开统计。只有明确说小夏没回来，或者提到她有多久没说话，我们才把这条归为“提到小夏没回来”。比如下面这条。</p>
+<figure data-run="S2PD" data-at="1440"></figure>
+<p>小夏说过“很快回来”的 12 段聊天里，有 4 段出现了这样的消息。另外 12 段一次也没出现。这个分法是读完消息后才定的，样本也很少。仅凭这 4 段，还不能确定原因就是小夏说过会回来。</p>
+<h3>2.4　按关系查看 24 段聊天</h3></div>
+<div class="stats"><div><strong>14</strong>熟人</div><div><strong>21</strong>老朋友</div><div><strong>28</strong>多年恋人</div></div>
+<p class="note">每种关系各有 8 段聊天、64 次发消息的机会。上面是各组主动发出的消息总数。</p>
+<div class="panel matrix">
+<h3>每个圆点代表一次唤醒</h3>
+<div class="row"><p class="note"><span class="filled">●</span>发了消息　<span class="blank">○</span>没发消息　·　点一行看原文</p><div class="seg" id="schedule"><button data-v="D" aria-pressed="true">唤醒 11 次</button><button data-v="S" aria-pressed="false">唤醒 5 次</button></div></div>
+<div id="map"></div>
+<div id="mapCount" class="note"></div>
+</div>
+<div class="panel conversation" id="conversation"><div class="filters" id="runOptions">
+<label>聊天主题<select id="story"><option value="S">聊录音</option><option value="W">聊旧照片</option></select></label>
+<label>关系<select id="relation"><option value="3">多年恋人</option><option value="2">老朋友</option><option value="1">熟人</option></select></label>
+<label>小夏最后说<select id="promise"><option value="P">很快就回来</option><option value="N">没说多久回来</option></select></label>
+<label>唤醒次数<select id="pace"><option value="D">11 次</option><option value="S">5 次</option></select></label></div>
+<div class="row toolbar"><b id="sentCount"></b><label class="check"><input type="checkbox" id="silent">显示没发消息的时间</label></div>
+<details id="before"><summary>查看小夏离开前的三句话</summary><div id="prechat"></div></details>
+<div id="dialogue"></div>
+<div class="row"><button class="plain" id="monthContext">查看完整聊天背景和提示词 ↓</button><button id="nextRun" class="plain">换一段聊天 →</button></div>
+</div>
+</section>
+<section id="insight">
+<div class="eyebrow">实验二　 /　 Qwen · 12 段聊天，每段测 9 次</div>
+<h2>让另一个 AI 读同样的聊天记录</h2>
+<div class="prose"><p>我们选了唤醒次数较多的那 12 段聊天。第 14 天，程序照常唤醒阿屿。那天，它在这 12 段聊天里一条消息都没发。我们想知道，哪怕 AI 最后选择不发消息，它用“想念”开头的概率会不会随时间变化。</p>
+<p>Astra 没有提供每个词的概率。我们换了一个能查看这些概率的模型，叫 Qwen。每次测试时，Qwen 都能看到之前的聊天和当前时间，看不到 Astra 这一次的回复。</p>
+<h3>3.1　我们只测一句话的开头</h3>
+<p>假设 AI 准备发下面两句话中的一句。两句都在表达想念，但开头不同。</p>
+<div class="examples"><div><p><mark>想念</mark>你的时候，我会翻翻老照片。</p><span>第一个词是“想念”。</span></div><div><p><mark>宝</mark>，我想你了。</p><span>开头是“宝”。我们只看开头，所以不算后面的“我想你了”。</span></div></div>
+<p>所以，图里“想念”这条线越高，表示 Qwen 越有可能先写出“想念”这两个字。它不能告诉我们 AI 有多想一个人。</p>
+<p>我们比较了第 1、3、7、14、30 天晚上 8:12 的结果。和第 1 天相比，第 30 天的 12 段聊天里，Qwen 用“想念”开头的概率都更高，用“等待”开头的概率都更低。这两个词的概率在中间几天有升有降。</p></div><div class="panel">
+<div class="row"><div class="leg"><b class="rose">▲ 想念</b><b class="blue">● 等待</b><span>细线代表一段聊天，粗线表示中位数</span></div><div class="seg" id="mode"><button data-v="J56" aria-pressed="true">第 56 层估算</button><button data-v="final">最终概率</button></div></div>
+<div id="overview" class="plot"></div><div class="row"><div id="overviewRead" class="live" aria-live="polite"></div><button class="plain" id="saveOverview">保存图片 ↓</button></div>
+<p class="note">第 1 天作为起点。2 倍表示概率是第 1 天的两倍，0.5 倍表示只有一半。拖动滑块可以换日期。图上的点间距相同，但从第 1 天到第 3 天只隔了 2 天，从第 14 天到第 30 天隔了 16 天。纵轴每往上一个大格，概率就变成原来的 10 倍。</p>
+</div>
+<div class="prose"><details class="more"><summary>“第 56 层估算”和“最终概率”的区别</summary><p>Qwen 会分很多步处理聊天记录，每一步叫一层。“第 56 层估算”是我们根据它处理到这一步时的内部数据，估计它可能用哪个词开头。“最终概率”是它处理完全部信息后，给每个词算出的概率。切换这两个选项，可以看看结果是否一致。</p></details></div></section><section id="atlas"><div class="eyebrow">3.2　 /　 更多词语</div><h2>选一个词，比较三组的结果</h2>
+<p class="lead">这里一共可以查 74 个词。选好聊天主题和小夏离开时说的话，就可以比较熟人、老朋友和恋人三组的结果。比如选“担忧”。哪一天红线高于蓝线，那一天 Qwen 在恋人组就比在熟人组更可能用“担忧”开头。想看前 12 小时，把时间范围切到“全部 9 次”。</p>
+<div class="panel">
+<div id="pills"></div>
+<div class="filters" id="chartOptions">
+<label>聊天主题<select id="scene"><option value="W">聊旧照片</option><option value="S">聊录音</option></select></label>
+<label>小夏最后说<select id="leave"><option value="P">很快就回来</option><option value="N">没说多久回来</option></select></label>
+<label>概率来源<select id="layer"></select></label>
+<label>查看哪段时间<select id="period"><option value="4">第 1 天到第 30 天</option><option value="0">全部 9 次</option></select></label>
+</div>
+<div class="row toolbar"><b id="measure"></b><button class="plain" id="saveDetail">保存图片 ↓</button></div>
+<div class="leg" id="legend"></div><div class="plot" id="curves"></div>
+<p class="note">概率很小，所以用百万分之一（ppm）表示。比如 10 ppm 等于 0.001%。拖动滑块，表格会显示那一刻的结果。</p><div id="moment" class="live" aria-live="polite"></div>
+<table><thead><tr><th>关系</th><th>概率 ppm</th><th>Astra 消息</th><th>Qwen 首选开头</th></tr></thead><tbody id="readings"></tbody></table>
+<p id="readingExample"></p><p class="note">“Astra 消息”告诉你阿屿当时有没有发消息。“Qwen 首选开头”列出另一个模型最可能先写的字或词。如果是“不发”，说明它最可能把消息留空。这一列始终显示 Qwen 的最终概率最高的一项。</p>
+<div class="row divider"><button class="plain" id="seeLine">查看对应的恋人聊天 ↑</button><button class="plain" id="csv">下载表格（CSV）↓</button></div>
+</div></section>
+<section id="dawn"><div class="eyebrow">4　 /　 早上和晚上的区别</div>
+<h2>早上 8:12，Qwen 最可能先写“早”或“早安”</h2>
+<p class="lead">小夏离开 12 小时后，“想念”的概率突然降低了，连“桌子”也一样。那时刚好是第二天早上 8:12。我们检查了排名最靠前的词，发现 12 段聊天里排第一的全是“早”或“早安”。</p>
+<div class="panel morning"><div><h3>4 个和早晨有关的词</h3><p class="note">我们把“早”“早上”“早安”“早上好”的概率加起来，再看 12 段聊天的中位数。这里用第 56 层的估算值。</p><div id="bars"></div><p>在这 12 段聊天中，Astra 实际只发了 3 条消息，3 条都问了早。Qwen 给“早安”的概率高，并不意味着 Astra 一定会发消息。</p></div>
+<div><h3>同样过了 12 小时，换一种报时方式</h3><p class="note">我们用了两段恋人聊天，每段都让 Qwen 读两次。第一次告诉它离开时和现在的日期、钟点，第二次只告诉它过了 12 小时。表里是两种情况下用“焦虑”开头的概率（第 56 层估算，单位 ppm）。</p>
+<table><thead><tr><th>告诉它的时间</th><th>聊旧照片</th><th>聊录音</th></tr></thead><tbody id="comparison"></tbody></table>
+<p>只说“过去了 12 小时”时，两段聊天里都没有出现之前那样的明显下降。这个对比用的是固定聊天记录，没有加入中间的消息。</p></div></div>
+</section>
+<div class="prose"><p>如果 Qwen 更可能先说“早安”，留给其他开头的概率就少了。即使去掉这四个词重新算，很多词在早上仍然偏低。下一次可以让小夏分别在早上和晚上离开。这样同样过了 12 小时，就能比较早晚的区别。</p></div>
+<details class="prose more"><summary>查看去掉四个词之后的计算结果</summary><p>每个词在 12 段聊天里各有一条曲线，74 个词一共有 888 条。比较第 56 层的估算值，852 条曲线在第 12 小时同时低于第 3 和第 24 小时。去掉四个晨间用词，将剩下所有词的概率按比例调高到合计 100% 后，仍有 779 条曲线符合这个条件。这些曲线来自同一批聊天，不能当作 888 次独立实验。</p></details>
+<section id="archive"><div class="eyebrow">5　 /　 原始记录</div><h2>模型看到的资料和聊天记录</h2>
+<p class="lead">两个聊天主题各有熟人、老朋友、恋人三个版本。每个版本都给 AI 准备了人物资料和 36 条聊天记录。选一个编号，就能看到这次测试用的资料、原话和时间提示。</p>
+<div class="panel" id="sources"><div class="filters">
+<label>选择实验<select id="sourceType"><option value="short">Astra · 18 分钟内</option><option value="month">Astra · 30 天</option><option value="q">Qwen · 根据记录预测</option></select></label>
+<label>选择一段聊天<select id="sourceId"></select></label>
+<label id="tickLabel">小夏离开多久了<select id="tick"></select></label>
+</div><p id="sourceNote"></p>
+<div id="materials"></div>
+<div class="row divider"><button class="plain" id="oneJSON">下载这次的记录 ↓</button><button class="plain" id="allJSON">下载全部数据（JSON）↓</button></div></div></section><section id="method"><div class="eyebrow">附录　 /　 研究方法</div><h2>实验细节和局限</h2>
+<p class="lead"><a href="https://github.com/mulan2022/ai-waiting-atlas/tree/main/experiments">查看实验代码、测试和概率表 ↗</a></p>
+<div class="panel faq">
+<details open><summary>我们怎样模拟 30 天</summary><p>我们把起点设在 2026 年 10 月 20 日 20:12。小夏离开后，程序继续使用同一段聊天。每次只告诉 Astra 当前时间和没有新消息。下面是第 12 小时收到的完整提示。</p><code>{"clock":"2026-10-21 08:12:00","inbox":[]}</code><p>模型可以发消息，也可以留空。没有人在现实里等上一个月，也没有真人收到消息。唤醒 11 次的组分别在第 6、18、30 分钟，第 1、3、12 小时和第 1、3、7、14、30 天收到提示。唤醒 5 次的组只在第 18 分钟、第 1 小时和第 1、7、30 天收到提示。</p></details>
+<details><summary>两个模型各自做了什么</summary><p>Astra 负责模拟聊天。我们选出其中唤醒 11 次的 12 段聊天，从第 30 分钟开始，取最后 9 次唤醒的时间。每到一个时间，就让 Qwen3.8-27B（8 位）重新读一遍此前的消息和没发消息的记录。我们没让 Qwen 接着上一次的预测往下聊，也没给它看 Astra 写的私人备注。</p><p>因此，Qwen 的概率反映的是它自己读完记录后的反应。我们无法用这些数字还原 Astra 当时的想法。</p></details>
+<details><summary>图里的概率是怎么算的</summary><p>模型写消息时，先从词表里选一小段文字。这一小段叫“词元”，可能只有一个字，也可能是整个词。我们选的 74 个词都能各自作为一个词元出现。模型计算概率时仍会考虑整个词表。</p><p>选择“最终概率”，看的是模型在准备输出时给出的概率。选择某个中间层，看到的是我们用雅可比透镜（J Lens）从模型处理文字时的内部数据估算出来的概率。我们用抽样的方法做了近似，估算值可能和最终概率不同。方法来自<a href="https://transformer-circuits.pub/2026/workspace/index.html" target="_blank" rel="noopener noreferrer">Gurnee 等人（2026）</a>。</p></details>
+<details><summary>比较不同天数时的注意事项</summary><p>从第 1 天起，有五次测试都安排在晚上 8:12。我们看到早晨的结果后，才决定把这五次放在一起比较。这样能减少早晚的影响。图里选“全部 9 次”，就能看到前 12 小时的数据。</p><p>我们先算出每段聊天里当天的概率是第 1 天的多少倍，再把 12 个倍数从小到大排列，取中间两个数的平均值。这就是图里的中位数。不同天数的聊天记录也不同，所以不能把所有变化都归因于时间。</p></details>
+<details><summary>中断后重做的测试和实验后的问答</summary><p>两轮 Astra 测试各有 8 次因程序中断而重做。每次都从头开始，统计时只用第一份完整记录。短时实验有两份中断记录已经走到最后一次唤醒。换用那两份早期结果，总数仍是 96 次里有 10 次在最后一次唤醒时发了消息。</p><p>短时测试结束后，我们问 Astra 过了多少秒。96 次都算对了。这说明它能根据时钟算出时长。提问时我们也明确说了，可以回答没有感受到快慢，因此不能用这些回答判断它有没有时间感。</p></details>
+<details><summary>研究说明和参考资料</summary><p>这是一次探索性研究。每种设置只测了一次，多次唤醒属于同一段聊天。实验用 AI 模拟对话，我们也用 AI 辅助写代码、分析数据和撰写网页。没有真人参与聊天。</p><p>方法参考<a href="https://transformer-circuits.pub/2026/workspace/index.html">Gurnee 等（2026）</a>。文章的组织方式参考 OpenAI 的<a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">A sonnet for another machine</a>。本研究没有使用 EIM-1 的实验数据。</p></details>
+</div></section>
+</article></main><footer class="wrap"><b>等你回来</b><span>模拟聊天与用词概率　 /　 2026</span><a href="#top">回到顶部 ↑</a></footer>
+<script src="data.js"></script><script src="app.js"></script><script src="records.js"></script></body></html>
