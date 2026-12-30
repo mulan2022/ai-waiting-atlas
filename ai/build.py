@@ -78,6 +78,8 @@ write('../llms.txt',STUDY+'\n\n## 直接查数据\n\n'+
     f'按词读取各组完整 9 层曲线，单位 ppm，时间顺序为 {hours} 小时。\n\n'+
     '\n'.join(f'- {w} {u.replace(BASE,RAW)}' for w,u in words.items()))
 def htmlp(p):
+    if p == '## 我的观点':
+        return '<h2 id="viewpoint">我的观点</h2>'
     tag='h1' if p.startswith('# ') else 'h2' if p.startswith('## ') else 'p'
     line=escape(p.lstrip('# '))
     return f'<{tag}>'+re.sub(r'https://[^\s]+',r'<a href="\g<0>">\g<0></a>',line)+f'</{tag}>'
@@ -92,7 +94,7 @@ def page(title,description,path,html):
 <main>{html}</main><footer>等你回来　·　模拟聊天研究　 /　 <a href="../">查看图表</a></footer><script src="copy.js"></script></body></html>"""
 tools = f"""<div class="access"><strong>把实验发给 AI</strong>
 <p>复制 GitHub Raw 直链，发给能联网的 AI。如果它读不到，直接复制全文粘贴到聊天框。</p>
-<div class="buttons"><button data-copy="url">复制阅读链接</button><button data-copy="text">复制实验全文</button><a href="https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/study.md">全文直链</a> <a href="../llms.txt">词表链接</a></div>"""
+<div class="buttons"><button data-copy="url">复制阅读链接</button><button data-copy="text">复制实验全文</button><a href="https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/study.md">全文直链</a> <a href="../llms.txt">词表链接</a> <a href="#viewpoint">我的观点</a></div>"""
 tools+='''<p class="sample">例如，找出恋人组第 7 天发的消息，再查同一段聊天里“想念”的概率。</p><span role="status" id="status"></span></div>'''
 parts=STUDY.split('\n\n')
 body=htmlp(parts[0])+'<article>'+''.join(htmlp(p) for p in parts[1:8])+tools+''.join(htmlp(p) for p in parts[8:])+'</article>'

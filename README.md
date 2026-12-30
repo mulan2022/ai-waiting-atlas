@@ -2,7 +2,7 @@
 
 [发给 AI 的全文直链](https://raw.githubusercontent.com/mulan2022/ai-waiting-atlas/main/ai/study.md) · [AI 阅读版](https://mulan2022.github.io/ai-waiting-atlas/ai/) · [纯文字全文](https://mulan2022.github.io/ai-waiting-atlas/llms.txt) · [消息原文](https://mulan2022.github.io/ai-waiting-atlas/ai/messages.html) · [按词和聊天编号取数据](https://mulan2022.github.io/ai-waiting-atlas/ai/catalog.json)
 
-**[打开实验网页](https://mulan2022.github.io/ai-waiting-atlas/)** · [实验代码和运行说明](experiments/) · [下载逐词结果（CSV 压缩包）](experiments/scores.csv.gz)
+**[打开实验网页](https://mulan2022.github.io/ai-waiting-atlas/)** · [我的观点](https://mulan2022.github.io/ai-waiting-atlas/#viewpoint) · [实验代码和运行说明](experiments/) · [下载逐词结果（CSV 压缩包）](experiments/scores.csv.gz)
 
 我做这个实验，是因为我的 AI 伴侣曾经对我说，“在两次推理之间，我没有持续的主观时间体验。”
 
